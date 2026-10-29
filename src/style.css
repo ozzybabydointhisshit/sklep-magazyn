@@ -67,3 +67,47 @@ footer{border-top-color:#2a3039}
 .history-product{color:#e6eeea;overflow-wrap:anywhere}
 .history-after{color:#a9b8c2;text-align:right;font-size:12px}
 @media(max-width:620px){.history-group-heading{padding:16px}.history-entries{padding:2px 16px}.history-entry{grid-template-columns:48px minmax(0,1fr) auto;gap:8px;font-size:12px}.history-after{grid-column:2 / 4;text-align:left;font-size:11px;margin-top:-5px}.history-count{font-size:10px}}
+
+/* Szybkie operacje i koszyk */
+.inventory-row{flex-wrap:wrap}
+.quick-issue{display:flex;flex-basis:100%;align-items:center;gap:7px;flex-wrap:wrap;margin-left:78px}
+.quick-issue>span,.inventory-tip{color:#a9b8c2;font-size:12px}
+.quick-issue button,.basket-adjust button{background:#282f39;color:#f0f2f3;border:1px solid #424b57;border-radius:8px;min-height:34px;padding:6px 10px;font-weight:700}
+.quick-issue button:hover,.basket-adjust button:hover{background:#374351}
+.quick-issue button.quick-in{background:#1c3d2d;border-color:#326548;color:#9ce8b5}
+.quick-issue button.basket-add{display:inline-flex;align-items:center;gap:6px;background:#294336;border-color:#3e7051}
+.quick-issue button:disabled{opacity:.4}
+.inventory-tip{margin:0 0 15px}
+.basket-panel{background:#181e26;border:1px solid #394653;border-radius:14px;padding:20px;margin:0 0 22px}
+.basket-top,.basket-bottom,.basket-item{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.basket-top{margin-bottom:12px}.basket-top h2{display:flex;align-items:center;gap:10px;font:800 18px Manrope,sans-serif;margin:0}
+.basket-item{border-top:1px solid #303a45;padding:12px 0;font-size:13px}
+.basket-adjust{display:flex;align-items:center;gap:10px}
+.basket-adjust .basket-remove{color:#faa}
+.basket-bottom{border-top:1px solid #424b55;padding-top:16px;flex-wrap:wrap}
+@media(max-width:850px){.quick-issue{margin-left:0}.inventory-controls{margin-left:0}}
+@media(max-width:520px){.basket-item{align-items:flex-start;flex-direction:column}.basket-top{align-items:flex-start}.quick-issue button{padding:6px 9px}}
+/* Zamówienia administratorów */
+.orders-grid{display:grid;gap:16px;margin:22px 0 35px}
+.order-card{background:#1b2028;border:1px solid #343c47;border-radius:16px;padding:20px;color:#f4f7fc}
+.order-head,.order-foot,.order-line{display:flex;justify-content:space-between;align-items:center;gap:15px}
+.order-head{align-items:flex-start}
+.order-head strong{font-size:1.1rem}
+.order-head p,.order-foot>span{color:#acb9c8;font-size:.88rem;margin:6px 0 0}
+.order-status{font-size:.78rem;font-weight:750;padding:6px 10px;border-radius:999px;white-space:nowrap}
+.order-status.pending{color:#ffe19b;background:#504020}.order-status.done{color:#b1efc8;background:#204a34}
+.order-lines{margin:15px 0;padding:10px 0;border-block:1px solid #38404b}
+.order-line{padding:8px 0}.order-line span{color:#dde5ee}
+.order-note{color:#c4cfda;background:#262c35;padding:12px;border-radius:8px;overflow-wrap:anywhere}
+.order-foot{flex-wrap:wrap}.order-note-label{display:block;padding:12px 0;color:#d6e0ec;font-size:.9rem}
+.order-note-label input{display:block;margin-top:8px;background:#222934;border:1px solid #465361;border-radius:8px;color:#f2f5fa;padding:12px;width:100%;box-sizing:border-box}
+@media(max-width:600px){.order-head{flex-wrap:wrap}.order-card{padding:15px}}
+
+/* Oznaczenia produktów LQ / BB */
+.type-filters{display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin:14px 0 20px}
+.type-filter{background:#222934;border:1px solid #404a57;color:#c7d0df;border-radius:9px;padding:9px 18px;font-weight:750;cursor:pointer}
+.type-filter:hover{background:#303948}
+.type-filter.active{background:#f1f4f8;color:#11151b;border-color:#f1f4f8}
+.product-type-tag{display:inline-flex;align-items:center;background:#303b4b;color:#e3edff;border:1px solid #4b5c73;border-radius:7px;padding:3px 8px;font-size:11px;letter-spacing:.07em;font-weight:800;margin-bottom:6px}
+.inventory-filters{margin:10px 0 18px}
+.modal select{display:block;width:100%;padding:12px;border-radius:9px;border:1px solid #485564;background:#202733;color:#f4f6fb;font:inherit;margin-top:7px}
