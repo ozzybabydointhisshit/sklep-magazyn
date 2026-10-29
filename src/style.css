@@ -111,3 +111,12 @@ footer{border-top-color:#2a3039}
 .product-type-tag{display:inline-flex;align-items:center;background:#303b4b;color:#e3edff;border:1px solid #4b5c73;border-radius:7px;padding:3px 8px;font-size:11px;letter-spacing:.07em;font-weight:800;margin-bottom:6px}
 .inventory-filters{margin:10px 0 18px}
 .modal select{display:block;width:100%;padding:12px;border-radius:9px;border:1px solid #485564;background:#202733;color:#f4f6fb;font:inherit;margin-top:7px}
+
+/* Koszyk bezpośrednio w publicznym katalogu, widoczny wyłącznie dla adminów */
+.catalog-basket-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px}
+.catalog-add{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:10px 12px;border-radius:9px;background:#244b39;border:1px solid #397658;color:#e7fff1;font-size:12px;font-weight:700;cursor:pointer}
+.catalog-add:hover:not(:disabled){background:#2f6249}
+.catalog-add:disabled{opacity:.5;cursor:not-allowed}
+.basket-quantity{font-size:11px;color:#b4d9c3}
+.simple-products>.basket-panel{margin:0 0 24px}
+@media(max-width:570px){.catalog-add{font-size:11px;padding:9px 5px}.catalog-basket-controls{gap:6px}}
