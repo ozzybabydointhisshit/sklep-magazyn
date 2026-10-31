@@ -120,3 +120,35 @@ footer{border-top-color:#2a3039}
 .basket-quantity{font-size:11px;color:#b4d9c3}
 .simple-products>.basket-panel{margin:0 0 24px}
 @media(max-width:570px){.catalog-add{font-size:11px;padding:9px 5px}.catalog-basket-controls{gap:6px}}
+
+/* Dostawy i kopiowanie aktualnego stanu */
+.new-delivery-banner,.delivery-panel{background:#19212b;border:1px solid #344050;border-radius:18px;padding:22px;margin:22px 0;color:#ecf1f7}
+.new-delivery-banner h2,.delivery-panel h2{margin:0 0 8px;color:#f5f7fa}
+.new-delivery-banner p,.delivery-panel p{color:#aebdcb}
+.arrival-names{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.arrival-names span{background:#214e37;border:1px solid #3e9061;color:#e3ffe9;border-radius:999px;padding:7px 12px}
+.delivery-list{display:grid;gap:9px;margin-bottom:16px}
+.delivery-row{display:grid;grid-template-columns:56px minmax(0,1fr) 120px;align-items:center;gap:14px;padding:12px;border:1px solid #35404a;border-radius:12px}
+.delivery-row small{display:block;margin-top:4px;color:#9dacbc}
+.delivery-row label{font-size:12px;color:#cad6e2}
+.delivery-panel input,.delivery-panel textarea{display:block;width:100%;margin-top:5px;background:#101820;color:#f3f6fa;border:1px solid #4b596b;border-radius:9px;padding:11px}
+.delivery-copy-head{display:flex;gap:14px;align-items:center;justify-content:space-between}
+.delivery-copy-text{font-family:ui-monospace,monospace;resize:vertical}
+.delivery-record{display:flex;flex-direction:column;gap:4px;border-top:1px solid #35404a;padding:12px 0}
+.delivery-record span,.delivery-record small{color:#b8c5d1}
+@media(max-width:620px){.delivery-row{grid-template-columns:48px minmax(0,1fr)}.delivery-row label{grid-column:1/-1}.delivery-copy-head{display:block}}
+
+/* Spójny ciemny motyw katalogu i panelu */
+:root{color-scheme:dark;background:#0e1217;color:#edf2f7}
+body,.app{background:#0e1217;color:#edf2f7}
+.header{background:#141a21;border-color:#303944}
+.brand,.brand small,.nav button,.dashboard h1,.simple-public h1,.simple-public h2,.simple-card h3{color:#ecf2f8}
+.nav button.nav-active{color:#78d6a3}
+.simple-pricing,.simple-card,.stats>div,.inventory-row,.history-group,.modal,.simple-products,.empty{background:#1a212a;color:#edf2f7;border-color:#35404d}
+.simple-photo,.inventory-thumbnail{background:#28313b}
+.simple-pricing-text,.simple-card p,.inventory-tip,.muted,.hint,.footer{color:#bdc8d4}
+.simple-stock{color:#93dbab}
+.simple-stock.empty-stock{color:#f4aaaa}
+.dashboard,.simple-public{color:#edf2f7}
+input,textarea,.modal input,.modal textarea{background:#121920;color:#f2f5fa;border-color:#4b5869}
+.footer,footer{background:#121820;color:#aeb8c4;border-color:#35404b}
