@@ -137,3 +137,18 @@ footer{border-top-color:#2a3039}
 .delivery-record{display:flex;flex-direction:column;gap:4px;border-top:1px solid #35404a;padding:12px 0}
 .delivery-record span,.delivery-record small{color:#b8c5d1}
 @media(max-width:620px){.delivery-row{grid-template-columns:48px minmax(0,1fr)}.delivery-row label{grid-column:1/-1}.delivery-copy-head{display:block}}
+
+/* Spójny ciemny motyw katalogu i panelu */
+:root{color-scheme:dark;background:#0e1217;color:#edf2f7}
+body,.app{background:#0e1217;color:#edf2f7}
+.header{background:#141a21;border-color:#303944}
+.brand,.brand small,.nav button,.dashboard h1,.simple-public h1,.simple-public h2,.simple-card h3{color:#ecf2f8}
+.nav button.nav-active{color:#78d6a3}
+.simple-pricing,.simple-card,.stats>div,.inventory-row,.history-group,.modal,.simple-products,.empty{background:#1a212a;color:#edf2f7;border-color:#35404d}
+.simple-photo,.inventory-thumbnail{background:#28313b}
+.simple-pricing-text,.simple-card p,.inventory-tip,.muted,.hint,.footer{color:#bdc8d4}
+.simple-stock{color:#93dbab}
+.simple-stock.empty-stock{color:#f4aaaa}
+.dashboard,.simple-public{color:#edf2f7}
+input,textarea,.modal input,.modal textarea{background:#121920;color:#f2f5fa;border-color:#4b5869}
+.footer,footer{background:#121820;color:#aeb8c4;border-color:#35404b}
