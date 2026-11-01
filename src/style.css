@@ -156,3 +156,10 @@ input,textarea,.modal input,.modal textarea{background:#121920;color:#f2f5fa;bor
 /* Wyraźne oznaczenie nowych smaków na kafelkach */
 .simple-photo{position:relative}
 .flavor-new-badge{position:absolute;top:12px;left:12px;z-index:2;background:#16a34a;color:#fff;font-size:11px;font-weight:900;letter-spacing:.08em;border-radius:8px;padding:8px 11px;box-shadow:0 3px 16px #0009}
+
+/* Pasek informacyjny na każdej podstronie: ruch od lewej do prawej */
+.announcement-bar{height:39px;overflow:hidden;position:relative;display:flex;align-items:center;background:#17633e;color:#fff;border-bottom:1px solid #378b63}
+.announcement-track{white-space:nowrap;display:block;position:absolute;left:0;animation:delivery-scroll-right 12s linear infinite;will-change:transform}
+.announcement-track span{font-weight:850;font-size:13px;letter-spacing:.1em;text-transform:uppercase;padding:0 18px}
+@keyframes delivery-scroll-right{from{transform:translateX(-100%)}to{transform:translateX(100vw)}}
+@media(prefers-reduced-motion:reduce){.announcement-track{animation:none;position:static;margin:auto;white-space:normal;text-align:center}.announcement-bar{height:auto;min-height:39px;padding:8px}}
