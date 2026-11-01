@@ -158,15 +158,15 @@ input,textarea,.modal input,.modal textarea{background:#121920;color:#f2f5fa;bor
 .flavor-new-badge{position:absolute;top:12px;left:12px;z-index:2;background:#16a34a;color:#fff;font-size:11px;font-weight:900;letter-spacing:.08em;border-radius:8px;padding:8px 11px;box-shadow:0 3px 16px #0009}
 
 /* Elegancki, ciągły pasek nowości */
-.announcement-bar{width:100%;height:44px;overflow:hidden;display:flex;align-items:center;position:relative;background:linear-gradient(105deg,#0c241e 0%,#174335 48%,#0d2b26 100%);border-block:1px solid #315c4c;color:#edfdf5;isolation:isolate}
+.announcement-bar{width:100%;height:44px;overflow:hidden;display:flex;align-items:center;position:relative;background:linear-gradient(105deg,#251238 0%,#65348d 48%,#291440 100%);border-block:1px solid #8759ad;color:#f9f0ff;isolation:isolate}
 .announcement-bar::before,.announcement-bar::after{content:"";position:absolute;top:0;bottom:0;width:60px;z-index:2;pointer-events:none}
-.announcement-bar::before{left:0;background:linear-gradient(90deg,#0c241e,transparent)}
-.announcement-bar::after{right:0;background:linear-gradient(270deg,#0d2b26,transparent)}
+.announcement-bar::before{left:0;background:linear-gradient(90deg,#251238,transparent)}
+.announcement-bar::after{right:0;background:linear-gradient(270deg,#291440,transparent)}
 .announcement-track{display:flex;width:max-content;flex:none;animation:premium-marquee-right 42s linear infinite;will-change:transform}
 .announcement-group{display:flex;align-items:center;flex:none}
 .announcement-item{display:inline-flex;align-items:center;gap:13px;flex:none;padding:0 26px;font-family:Manrope,'DM Sans',sans-serif;font-size:11px;line-height:1.4;font-weight:800;letter-spacing:.14em;white-space:nowrap}
-.announcement-dot{width:6px;height:6px;border-radius:50%;background:#6ee7ad;box-shadow:0 0 8px #6ee7ad80;flex:none}
-.announcement-star{font-size:12px;color:#9bdfb8}
+.announcement-dot{width:6px;height:6px;border-radius:50%;background:#e3b8ff;box-shadow:0 0 8px #e3b8ff80;flex:none}
+.announcement-star{font-size:12px;color:#e3b8ff}
 @keyframes premium-marquee-right{from{transform:translateX(-50%)}to{transform:translateX(0)}}
 @media(max-width:600px){.announcement-bar{height:40px}.announcement-item{font-size:10px;padding:0 19px;gap:10px}}
 @media(prefers-reduced-motion:reduce){.announcement-track{animation:none;transform:none}.announcement-bar::before,.announcement-bar::after{display:none}}
