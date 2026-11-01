@@ -163,3 +163,11 @@ input,textarea,.modal input,.modal textarea{background:#121920;color:#f2f5fa;bor
 .announcement-track span{font-weight:850;font-size:13px;letter-spacing:.1em;text-transform:uppercase;padding:0 18px}
 @keyframes delivery-scroll-right{from{transform:translateX(-100%)}to{transform:translateX(100vw)}}
 @media(prefers-reduced-motion:reduce){.announcement-track{animation:none;position:static;margin:auto;white-space:normal;text-align:center}.announcement-bar{height:auto;min-height:39px;padding:8px}}
+
+/* Ciągły pasek z wielokrotnie powtórzonym komunikatem */
+.announcement-bar{overflow:hidden;width:100%}
+.announcement-track{position:relative;left:auto;display:flex;align-items:center;width:max-content;white-space:nowrap;animation:delivery-repeat-right 35s linear infinite}
+.announcement-track span{display:inline-block;flex:none;padding:0 22px}
+.announcement-track b{padding:0 12px;color:#aaf1c3}
+@keyframes delivery-repeat-right{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+@media(prefers-reduced-motion:reduce){.announcement-track{animation:none;position:static;transform:none}.announcement-bar{height:39px}}
