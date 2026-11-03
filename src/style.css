@@ -170,3 +170,12 @@ input,textarea,.modal input,.modal textarea{background:#121920;color:#f2f5fa;bor
 @keyframes premium-marquee-right{from{transform:translateX(-50%)}to{transform:translateX(0)}}
 @media(max-width:600px){.announcement-bar{height:40px}.announcement-item{font-size:10px;padding:0 19px;gap:10px}}
 @media(prefers-reduced-motion:reduce){.announcement-track{animation:none;transform:none}.announcement-bar::before,.announcement-bar::after{display:none}}
+
+/* Realizacje zamówień w historii zmian */
+.history-order-entry{background:linear-gradient(90deg,rgba(124,79,172,.11),transparent 75%);border-radius:9px;padding:15px 9px}
+.history-order-info{display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-width:0}
+.history-order-info .history-product{display:flex;align-items:center;gap:7px;color:#e6c6ff}
+.history-order-info small{color:#aeb8c4}
+.history-order-products{color:#e5e9f0;line-height:1.5;overflow-wrap:anywhere}
+.history-order-badge{display:inline-flex;justify-content:center;align-items:center;padding:7px 9px;border-radius:7px;color:#e6c6ff;background:rgba(137,75,184,.2);font-size:10px;letter-spacing:.05em;font-weight:800}
+@media(max-width:600px){.history-order-entry .history-order-badge{font-size:9px;padding:6px}.history-order-entry .history-after{grid-column:2 / -1}}
