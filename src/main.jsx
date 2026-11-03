@@ -8,7 +8,29 @@ const money = v => v == null ? 'Cena na zapytanie' : Number(v).toLocaleString('p
 const dateTime = v => new Date(v).toLocaleString('pl-PL',{dateStyle:'medium',timeStyle:'short'})
 // Jedna karta na administratora i dzień; każda operacja zachowuje osobny wpis.
 const dateKey = timestamp => new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Warsaw',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(timestamp))
-const HistoryTotals = ({entry}) => <div className="history-stock-totals"><span>Stan magazynu po operacji:</span>{entry.total_bb_after==null||entry.total_lq_after==null?<small>Brak historycznych sum BB/LQ</small>:<><b className="total-bb">BB: {entry.total_bb_after} szt.</b><b className="total-lq">LQ: {entry.total_lq_after} szt.</b></>}</div>
+// Starsze wpisy nie mają snapshotów. Odwracamy znane ruchy od dzisiejszych stanów;
+ // usunięte produkty i zmiany typu bez audytu nie są odtwarzalne — oznaczamy wynik jako przybliżony.
+const rebuildHistoricalTotals = (entries,products) => {
+  const quantities=new Map(products.map(p=>[p.id,Number(p.quantity)||0]))
+  const types=new Map(products.map(p=>[p.id,p.product_type]))
+  const ordered=[...entries].sort((a,b)=>new Date(b.created_at)-new Date(a.created_at)||(Number(b.id)||0)-(Number(a.id)||0))
+  return ordered.map(entry=>{
+    const hasSnapshot=entry.total_bb_after!=null&&entry.total_lq_after!=null
+    const totals={BB:0,LQ:0}
+    for(const [id,qty] of quantities){const type=types.get(id);if(type==='BB'||type==='LQ')totals[type]+=qty}
+    const annotated=hasSnapshot?entry:{...entry,reconstructed_bb:Math.max(0,totals.BB),reconstructed_lq:Math.max(0,totals.LQ)}
+    if(entry.event_type!=='fulfilled_order'&&quantities.has(entry.product_id)){
+      quantities.set(entry.product_id,quantities.get(entry.product_id)-Number(entry.change_amount||0))
+    }
+    return annotated
+  })
+}
+const HistoryTotals = ({entry}) => {
+  const exact=entry.total_bb_after!=null&&entry.total_lq_after!=null
+  const bb=exact?entry.total_bb_after:entry.reconstructed_bb
+  const lq=exact?entry.total_lq_after:entry.reconstructed_lq
+  return <div className="history-stock-totals"><span>{exact?'Stan całego magazynu po operacji:':'Stan znanych produktów po operacji (odtworzony):'}</span>{bb==null||lq==null?<small>Brak danych do odtworzenia</small>:<><b className="total-bb">BB: {bb} szt.</b><b className="total-lq">LQ: {lq} szt.</b>{!exact&&<small>Szacunkowo — może pomijać produkty usunięte z katalogu.</small>}</>}</div>
+}
 const groupHistory = entries => {
   const groups = new Map()
   for (const entry of entries) {
@@ -52,7 +74,8 @@ function App(){
     }))
     return [...history,...fulfilled].sort((a,b)=>new Date(b.created_at)-new Date(a.created_at))
   },[history,orders])
-  const groupedHistory=useMemo(()=>groupHistory(combinedHistory),[combinedHistory])
+  const restoredHistory=useMemo(()=>rebuildHistoricalTotals(combinedHistory,products),[combinedHistory,products])
+  const groupedHistory=useMemo(()=>groupHistory(restoredHistory),[restoredHistory])
   const notify=(message)=>{setNotice(message);setTimeout(()=>setNotice(''),4500)}
   async function loadPublic(){ if(!supabase)return; const [a,b]=await Promise.all([supabase.from('products').select('*').order('created_at',{ascending:false}),supabase.from('site_settings').select('*').eq('id',1).single()]); if(a.error)notify(a.error.message);else setProducts(a.data||[]);if(b.data){setSettings(b.data);setNewSettings(b.data)} }
   async function loadDeliveries(){
@@ -159,7 +182,7 @@ function App(){
       <label>Notatka do dostawy (opcjonalnie)<input value={deliveryNote} maxLength={500} onChange={e=>setDeliveryNote(e.target.value)} placeholder="Np. dostawa piątkowa"/></label>
       <button className="primary-btn" disabled={busy||!products.length} onClick={submitDelivery}><Truck size={18}/> Zapisz nową dostawę</button></section>
       <section className="delivery-panel"><div className="delivery-copy-head"><div><h2>Aktualny stan — lista do skopiowania</h2><p>Po zapisaniu dostawy lista pokazuje wszystkie dostępne smaki i ich aktualne ilości.</p></div><button className="outline-btn" onClick={copyStock}><Copy size={16}/> Kopiuj listę</button></div><textarea className="delivery-copy-text" readOnly rows={Math.min(14,Math.max(4,products.filter(p=>p.quantity>0).length))} value={products.filter(p=>p.quantity>0).sort((a,b)=>a.name.localeCompare(b.name,'pl')).map(p=>p.name+' x'+p.quantity).join('\n')}/></section>
-      <section className="delivery-panel"><h2>Ostatnie dostawy</h2>{deliveryLog.map(d=><div className="delivery-record" key={d.id}><strong>{dateTime(d.created_at)}</strong><span>{(d.stock_delivery_items||[]).map(i=>i.product_name+' +'+i.quantity).join(', ')}</span>{d.note&&<small>{d.note}</small>}</div>)}{!deliveryLog.length&&<p>Brak zapisanych dostaw.</p>}</section></main>:view==='history'&&isAdmin?<main className="shell dashboard"><div className="dashboard-title"><div><div className="section-kicker">REJESTR OPERACJI</div><h1>Historia magazynu</h1><p>Zmiany stanów oraz zrealizowane zamówienia z osobnym stanem BB i LQ po operacji. Przy starszych wpisach bez zapisanego podsumowania wyświetlana jest informacja o braku danych.</p></div><button className="outline-btn" onClick={()=>{loadHistory();loadOrders()}}><RotateCcw size={17}/> Odśwież</button></div><div className="history-groups">{groupedHistory.map(group=><section className="history-group" key={group.key}>
+      <section className="delivery-panel"><h2>Ostatnie dostawy</h2>{deliveryLog.map(d=><div className="delivery-record" key={d.id}><strong>{dateTime(d.created_at)}</strong><span>{(d.stock_delivery_items||[]).map(i=>i.product_name+' +'+i.quantity).join(', ')}</span>{d.note&&<small>{d.note}</small>}</div>)}{!deliveryLog.length&&<p>Brak zapisanych dostaw.</p>}</section></main>:view==='history'&&isAdmin?<main className="shell dashboard"><div className="dashboard-title"><div><div className="section-kicker">REJESTR OPERACJI</div><h1>Historia magazynu</h1><p>Zmiany stanów oraz zrealizowane zamówienia z osobnym stanem BB i LQ po operacji. W starszych wpisach sumy są szacunkowo odtwarzane na podstawie zachowanych produktów i operacji.</p></div><button className="outline-btn" onClick={()=>{loadHistory();loadOrders()}}><RotateCcw size={17}/> Odśwież</button></div><div className="history-groups">{groupedHistory.map(group=><section className="history-group" key={group.key}>
 <div className="history-group-heading"><div><strong>{group.actor}</strong><span className="history-group-day">{new Date(group.items[0].created_at).toLocaleDateString('pl-PL',{timeZone:'Europe/Warsaw',day:'2-digit',month:'long',year:'numeric'})}</span></div><span className="history-count">{group.items.length} {group.items.length===1?'operacja':'operacji'}</span></div>
 <div className="history-entries">{group.items.map(h=>h.event_type==='fulfilled_order'?<div className="history-entry history-order-entry" key={h.id}><span className="history-hour">{new Date(h.created_at).toLocaleTimeString('pl-PL',{timeZone:'Europe/Warsaw',hour:'2-digit',minute:'2-digit'})}</span><div className="history-order-info"><strong className="history-product"><Check size={16}/> Zrealizowano zamówienie #{h.order_id}</strong><small>Złożył: {h.order_author||'Administrator'}</small><span className="history-order-products">{h.order_items.map(i=>i.product_name+' ×'+i.quantity).join(', ')||'Brak pozycji zamówienia'}</span>{h.order_note&&<small>Notatka: {h.order_note}</small>}</div><span className="history-order-badge">ZREALIZOWANE</span><div className="history-after">{h.order_items.reduce((total,i)=>total+Number(i.quantity||0),0)} szt. w zamówieniu<HistoryTotals entry={h}/></div></div>:<div className="history-entry" key={h.id}><span className="history-hour">{new Date(h.created_at).toLocaleTimeString('pl-PL',{timeZone:'Europe/Warsaw',hour:'2-digit',minute:'2-digit'})}</span><strong className="history-product">{h.product_name}</strong><span className={h.change_amount>0?'change in':'change out'}>{h.change_amount>0?<ArrowUpRight size={15}/>:<ArrowDownRight size={15}/>} {h.change_amount>0?'+':''}{h.change_amount} szt.</span><div className="history-after">Produkt: {h.quantity_after} szt.<HistoryTotals entry={h}/></div></div>)}</div>
 </section>)}{!combinedHistory.length&&<div className="empty"><History size={40}/><h3>Brak historii</h3><p>Historia pojawi się po zmianie stanu magazynowego lub realizacji zamówienia.</p></div>}</div></main>:view==='orders'&&isAdmin?<main className="shell dashboard">
