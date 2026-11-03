@@ -179,3 +179,13 @@ input,textarea,.modal input,.modal textarea{background:#121920;color:#f2f5fa;bor
 .history-order-products{color:#e5e9f0;line-height:1.5;overflow-wrap:anywhere}
 .history-order-badge{display:inline-flex;justify-content:center;align-items:center;padding:7px 9px;border-radius:7px;color:#e6c6ff;background:rgba(137,75,184,.2);font-size:10px;letter-spacing:.05em;font-weight:800}
 @media(max-width:600px){.history-order-entry .history-order-badge{font-size:9px;padding:6px}.history-order-entry .history-after{grid-column:2 / -1}}
+
+/* Sumy BB i LQ zapisane po pojedynczych operacjach */
+.history-stock-totals{display:flex;flex-wrap:wrap;align-items:center;gap:5px 8px;margin-top:7px;font-size:11px;text-align:left;line-height:1.5}
+.history-stock-totals>span{color:#aeb8c4;flex-basis:100%;font-weight:500}
+.history-stock-totals b{display:inline-block;padding:3px 7px;border:1px solid #53506a;border-radius:6px;font-weight:750;white-space:nowrap}
+.history-stock-totals .total-bb{color:#efccfc;background:rgba(133,80,155,.13)}
+.history-stock-totals .total-lq{color:#b8d8ff;background:rgba(60,113,190,.12)}
+.history-stock-totals small{font-size:11px;color:#98a3b0}
+.history-order-entry .history-after{font-size:12px}
+@media(max-width:700px){.history-stock-totals{justify-content:flex-start}}
