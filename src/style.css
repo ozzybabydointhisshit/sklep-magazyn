@@ -189,3 +189,7 @@ input,textarea,.modal input,.modal textarea{background:#121920;color:#f2f5fa;bor
 .history-stock-totals small{font-size:11px;color:#98a3b0}
 .history-order-entry .history-after{font-size:12px}
 @media(max-width:700px){.history-stock-totals{justify-content:flex-start}}
+
+/* Potwierdzenie zamówienia nigdy nie stanowi kolejnego wydania towaru. */
+.history-order-no-deduction{display:inline-flex;align-items:center;gap:6px;color:#a9e0c2!important;font-weight:650;line-height:1.45}
+.history-order-no-deduction svg{flex:none}
