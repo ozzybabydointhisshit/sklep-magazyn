@@ -81,7 +81,7 @@ function App(){
       ['LQ',stockTextByType.LQ],
       ...(stockTextByType.UNASSIGNED?[['Bez oznaczenia',stockTextByType.UNASSIGNED]]:[])
     ]
-    return sections.map(([label,text])=>label+'\\n'+(text||'Brak produktów na stanie')).join('\\n\\n')
+    return sections.map(([label,text])=>label+'\n'+(text||'Brak produktów na stanie')).join('\n\n')
   },[stockGroups,stockTextByType])
   const combinedHistory=useMemo(()=>{
     const fulfilled=orders.filter(o=>o.status==='zrealizowane'&&o.completed_at).map(o=>({
