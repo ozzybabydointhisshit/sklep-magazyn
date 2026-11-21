@@ -193,3 +193,7 @@ input,textarea,.modal input,.modal textarea{background:#121920;color:#f2f5fa;bor
 /* Potwierdzenie zamówienia nigdy nie stanowi kolejnego wydania towaru. */
 .history-order-no-deduction{display:inline-flex;align-items:center;gap:6px;color:#a9e0c2!important;font-weight:650;line-height:1.45}
 .history-order-no-deduction svg{flex:none}
+
+/* Szybki dostęp do kopiowania magazynu dla wszystkich administratorów */
+.inventory-header-actions{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap}
+@media(max-width:620px){.inventory-header-actions{width:100%;justify-content:flex-start}.inventory-header-actions button{flex:1 1 auto}}
