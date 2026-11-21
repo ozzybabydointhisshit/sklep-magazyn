@@ -197,3 +197,17 @@ input,textarea,.modal input,.modal textarea{background:#121920;color:#f2f5fa;bor
 /* Szybki dostęp do kopiowania magazynu dla wszystkich administratorów */
 .inventory-header-actions{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap}
 @media(max-width:620px){.inventory-header-actions{width:100%;justify-content:flex-start}.inventory-header-actions button{flex:1 1 auto}}
+
+
+/* Oddzielne zestawienia stanów BB i LQ */
+.stock-type-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}
+.stock-type-card{min-width:0;padding:16px;background:#141b24;border:1px solid #394656;border-radius:13px}
+.stock-type-card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.stock-type-card-head h3{margin:0 0 4px;font:800 19px Manrope,sans-serif}
+.stock-type-card-head span{display:block;color:#aebdcb;font-size:12px}
+.stock-type-bb h3{color:#e6c6ff}
+.stock-type-lq h3{color:#b8d8ff}
+.stock-type-unassigned h3{color:#d7e0e9}
+.stock-type-card .delivery-copy-text{margin-top:0;min-height:88px}
+.stock-type-card .outline-btn{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+@media(max-width:700px){.stock-type-grid{grid-template-columns:1fr}.stock-type-card{padding:14px}.stock-type-card-head{align-items:flex-start;flex-wrap:wrap}}
