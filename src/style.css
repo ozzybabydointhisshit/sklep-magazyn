@@ -215,3 +215,16 @@ input,textarea,.modal input,.modal textarea{background:#121920;color:#f2f5fa;bor
 /* Trzeci rodzaj magazynu: Twins */
 .stock-type-twins h3{color:#f3d58c}
 .history-stock-totals .total-twins{color:#f3d58c;background:rgba(190,145,45,.13);border-color:#75613a}
+
+
+/* Wybór kategorii produktu z widocznym zaznaczeniem X */
+.category-field{margin:0 0 17px}
+.category-field-label{display:block;color:#dce5ef;font-size:13px;font-weight:700;margin-bottom:8px}
+.category-picker{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.category-option{display:flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:9px 12px;border:1px solid #465365;border-radius:10px;background:#1b2430;color:#dce5ef;font:750 14px Manrope,sans-serif;cursor:pointer;transition:background .15s,border-color .15s,transform .15s}
+.category-option:hover{background:#283443;border-color:#72839a}
+.category-option.selected{background:#273a32;border-color:#5caa7b;color:#e4ffed;box-shadow:inset 0 0 0 1px #5caa7b}
+.category-option-mark{display:inline-flex;align-items:center;justify-content:center;width:21px;height:21px;flex:none;border:1px solid #657487;border-radius:6px;color:#0d1711;background:#111922}
+.category-option.selected .category-option-mark{border-color:#8bdaa9;background:#8bdaa9}
+.category-option:focus-visible{outline:2px solid #a7efc0;outline-offset:3px}
+@media(max-width:440px){.category-picker{gap:7px}.category-option{gap:6px;padding:8px 6px;font-size:12px}}
