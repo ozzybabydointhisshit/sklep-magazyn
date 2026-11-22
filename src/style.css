@@ -211,3 +211,7 @@ input,textarea,.modal input,.modal textarea{background:#121920;color:#f2f5fa;bor
 .stock-type-card .delivery-copy-text{margin-top:0;min-height:88px}
 .stock-type-card .outline-btn{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
 @media(max-width:700px){.stock-type-grid{grid-template-columns:1fr}.stock-type-card{padding:14px}.stock-type-card-head{align-items:flex-start;flex-wrap:wrap}}
+
+/* Trzeci rodzaj magazynu: Twins */
+.stock-type-twins h3{color:#f3d58c}
+.history-stock-totals .total-twins{color:#f3d58c;background:rgba(190,145,45,.13);border-color:#75613a}
