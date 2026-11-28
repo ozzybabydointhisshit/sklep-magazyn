@@ -260,3 +260,10 @@ input,textarea,.modal input,.modal textarea{background:#121920;color:#f2f5fa;bor
 @media(max-width:850px){.inventory-grid-view{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:620px){.inventory-layout-toolbar{align-items:flex-start}.inventory-view-switch{width:100%}.inventory-view-switch button{flex:1}.inventory-grid-view{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.inventory-grid-view .inventory-row{padding:10px}.inventory-grid-view .inventory-thumbnail{height:92px}}
 @media(max-width:420px){.inventory-grid-view{grid-template-columns:1fr}}
+
+
+/* Pełna szerokość paneli administratora — nie ograniczaj Zarządzania do wąskiego kontenera */
+.dashboard.shell{width:100%;max-width:none;margin-left:0;margin-right:0;padding-left:clamp(18px,3vw,64px);padding-right:clamp(18px,3vw,64px)}
+.inventory-stats{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(max-width:1100px){.inventory-stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:620px){.inventory-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
