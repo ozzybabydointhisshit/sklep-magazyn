@@ -167,7 +167,7 @@ function App(){
     if(ambiguous.length)return notify('Wybierz kategorię dla: '+ambiguous.map(x=>x.name).join(', '))
     const total=items.reduce((sum,item)=>sum+item.quantity,0)
     const newCount=items.filter(item=>item.matches.length===0).length
-    const summary=items.map(item=>item.name+' ×'+item.quantity+(item.selectedMatch?' ('+item.selectedMatch.product_type+')':' (nowy smak: '+bulkDeliveryCategory+')')).join('\\n')
+    const summary=items.map(item=>item.name+' ×'+item.quantity+(item.selectedMatch?' ('+item.selectedMatch.product_type+')':' (nowy smak: '+bulkDeliveryCategory+')')).join('\n')
     if(!window.confirm('Przyjąć dostawę?\n\n'+summary+'\n\nŁącznie: '+total+' szt. w '+items.length+' pozycjach.'))return
     setBusy(true)
     try{
