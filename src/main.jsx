@@ -6,14 +6,14 @@ import './style.css'
 
 const money = v => v == null ? 'Cena na zapytanie' : Number(v).toLocaleString('pl-PL',{style:'currency',currency:'PLN'})
 const dateTime = v => new Date(v).toLocaleString('pl-PL',{dateStyle:'medium',timeStyle:'short'})
-const normalizeFlavorName = value => String(value||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()
+const normalizeFlavorName = value => String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()
 const parseDeliveryLines = raw => {
   const entries = new Map()
   const invalid = []
-  String(raw||'').split(/\\r?\\n/).forEach((line,index)=>{
+  String(raw||'').split(/\r?\n/).forEach((line,index)=>{
     const trimmed=line.trim()
     if(!trimmed)return
-    const match=trimmed.match(/^(.+?)\\s*(?:x|×|\\*)\\s*(\\d+)\\s*$/i)
+    const match=trimmed.match(/^(.+?)\s*(?:x|×|\*)\s*(\d+)\s*$/i)
     if(!match){invalid.push({line:index+1,text:trimmed});return}
     const name=match[1].trim()
     const quantity=Number(match[2])
@@ -167,7 +167,7 @@ function App(){
     if(ambiguous.length)return notify('W katalogu są powielone nazwy: '+ambiguous.map(x=>x.name).join(', '))
     const total=items.reduce((sum,item)=>sum+item.quantity,0)
     const newCount=items.filter(item=>item.matches.length===0).length
-    const summary=items.map(item=>item.name+' ×'+item.quantity+(item.matches.length?' (uzupełnienie)':' (nowy smak: '+bulkDeliveryCategory+')')).join('\\n')
+    const summary=items.map(item=>item.name+' ×'+item.quantity+(item.matches.length?' (uzupełnienie)':' (nowy smak: '+bulkDeliveryCategory+')')).join('\n')
     if(!window.confirm('Przyjąć dostawę?\\n\\n'+summary+'\\n\\nŁącznie: '+total+' szt. w '+items.length+' pozycjach.'))return
     setBusy(true)
     try{
