@@ -267,3 +267,22 @@ input,textarea,.modal input,.modal textarea{background:#121920;color:#f2f5fa;bor
 .inventory-stats{grid-template-columns:repeat(5,minmax(0,1fr))}
 @media(max-width:1100px){.inventory-stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:620px){.inventory-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+
+/* Import dostawy z wklejonej listy smaków */
+.bulk-delivery-panel{display:flex;flex-direction:column;gap:14px}
+.bulk-delivery-input{width:100%;min-height:180px;resize:vertical;padding:14px 15px;border:1px solid #3a4655;border-radius:12px;background:#111820;color:#edf3f8;font:500 14px/1.65 ui-monospace,SFMono-Regular,Menlo,monospace;outline:none}
+.bulk-delivery-input:focus{border-color:#6f9c82;box-shadow:0 0 0 3px #4c9a7020}
+.bulk-delivery-preview{display:flex;flex-direction:column;gap:7px;padding:13px;border:1px solid #303d4b;border-radius:12px;background:#141c25}
+.bulk-preview-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:4px}
+.bulk-preview-heading span{font-size:12px;color:#9eafbf}
+.bulk-preview-row{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(120px,auto);align-items:center;gap:12px;padding:7px 0;border-bottom:1px solid #293441;font-size:13px}
+.bulk-preview-row:last-of-type{border-bottom:0}
+.bulk-preview-row>span:first-child{overflow-wrap:anywhere}
+.bulk-preview-row strong{font-variant-numeric:tabular-nums}
+.bulk-match-existing{color:#8ed5a7;font-size:11px;font-weight:700}
+.bulk-match-new{color:#e9c27c;font-size:11px;font-weight:700}
+.bulk-match-error,.bulk-invalid{color:#ff9292;font-size:12px;font-weight:700}
+.bulk-category{display:flex;flex-direction:column;gap:8px;margin-top:8px;padding-top:12px;border-top:1px solid #303d4b}
+.bulk-category>span{font-size:12px;color:#b8c5d2;font-weight:700}
+@media(max-width:560px){.bulk-preview-row{grid-template-columns:minmax(0,1fr) auto;gap:5px 10px}.bulk-preview-row>span:last-child{grid-column:1/-1}.bulk-preview-heading{align-items:flex-start;flex-direction:column}}
