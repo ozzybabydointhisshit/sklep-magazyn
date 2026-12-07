@@ -88,7 +88,7 @@ function App(){
   const [basket,setBasket]=useState({})
   const [orders,setOrders]=useState([]), [orderNote,setOrderNote]=useState('')
   const [deliveryAmounts,setDeliveryAmounts]=useState({}),[deliveryNote,setDeliveryNote]=useState(''),[deliveryLog,setDeliveryLog]=useState([])
-  const [bulkDeliveryText,setBulkDeliveryText]=useState(''),[bulkDeliveryCategory,setBulkDeliveryCategory]=useState('LQ'),[bulkDeliveryNote,setBulkDeliveryNote]=useState('')
+  const [bulkDeliveryText,setBulkDeliveryText]=useState(''),[bulkDeliveryCategory,setBulkDeliveryCategory]=useState('LQ'),[bulkDeliveryNote,setBulkDeliveryNote]=useState(''),[bulkDeliveryChoices,setBulkDeliveryChoices]=useState({})
   const stockGroups=useMemo(()=>{
     const sorted=items=>items.filter(p=>p.quantity>0).sort((a,b)=>a.name.localeCompare(b.name,'pl'))
     return {
@@ -163,15 +163,15 @@ function App(){
     const {items,invalid}=bulkDeliveryPreview
     if(invalid.length)return notify('Popraw nieprawidłowe linie: '+invalid.map(x=>x.line).join(', '))
     if(!items.length)return notify('Wklej listę w formacie: Nazwa smaku x10')
-    const ambiguous=items.filter(item=>item.matches.length>1)
-    if(ambiguous.length)return notify('W katalogu są powielone nazwy: '+ambiguous.map(x=>x.name).join(', '))
+    const ambiguous=items.filter(item=>item.matches.length>1&&!item.selectedMatch)
+    if(ambiguous.length)return notify('Wybierz kategorię dla: '+ambiguous.map(x=>x.name).join(', '))
     const total=items.reduce((sum,item)=>sum+item.quantity,0)
     const newCount=items.filter(item=>item.matches.length===0).length
-    const summary=items.map(item=>item.name+' ×'+item.quantity+(item.matches.length?' (uzupełnienie)':' (nowy smak: '+bulkDeliveryCategory+')')).join('\n')
+    const summary=items.map(item=>item.name+' ×'+item.quantity+(item.selectedMatch?' ('+item.selectedMatch.product_type+')':' (nowy smak: '+bulkDeliveryCategory+')')).join('\\n')
     if(!window.confirm('Przyjąć dostawę?\n\n'+summary+'\n\nŁącznie: '+total+' szt. w '+items.length+' pozycjach.'))return
     setBusy(true)
     try{
-      const payload=items.map(item=>({name:item.name,quantity:item.quantity,...(item.matches.length===1?{product_id:item.matches[0].id}:{})}))
+      const payload=items.map(item=>({name:item.name,quantity:item.quantity,...(item.selectedMatch?{product_id:item.selectedMatch.id}:{})}))
       const {error}=await supabase.rpc('receive_stock_delivery_bulk',{
         p_items:payload,
         p_new_product_type:bulkDeliveryCategory,
@@ -236,8 +236,15 @@ function App(){
       if(!indexed.has(key))indexed.set(key,[])
       indexed.get(key).push(product)
     })
-    return {...parsed,items:parsed.items.map(item=>({...item,matches:indexed.get(normalizeFlavorName(item.name))||[]}))}
-  },[bulkDeliveryText,products])
+    return {...parsed,items:parsed.items.map(item=>{
+      const matches=indexed.get(normalizeFlavorName(item.name))||[]
+      const categories=[...new Set(matches.map(product=>product.product_type).filter(Boolean))]
+      const chosenCategory=bulkDeliveryChoices[normalizeFlavorName(item.name)]|| (categories.includes(bulkDeliveryCategory)?bulkDeliveryCategory:categories[0])
+      const categoryMatches=matches.filter(product=>product.product_type===chosenCategory)
+      const selectedMatch=matches.length===1?matches[0]:(categoryMatches.length===1?categoryMatches[0]:null)
+      return {...item,matches,categories,selectedMatch}
+    })}
+  },[bulkDeliveryText,products,bulkDeliveryChoices,bulkDeliveryCategory])
   async function signIn(e){e.preventDefault();setBusy(true);const {data,error}=await supabase.auth.signInWithPassword({email,password});setBusy(false);if(error){notify('Nie udało się zalogować: '+error.message);return}const {data:record}=await supabase.from('admins').select('display_name').eq('user_id',data.user.id).maybeSingle();if(!record){await supabase.auth.signOut();notify('To konto nie ma uprawnień administratora.');return}setAdmin(record);setLoginOpen(false);setEmail('');setPassword('');setView('inventory');loadHistory();loadOrders();loadDeliveries();notify('Zalogowano pomyślnie')}
   async function signOut(){await supabase.auth.signOut();setView('catalog');setMobileMenu(false)}
   function openEditor(p,fromDelivery=false){setEditor(p||'new');setNewFromDelivery(Boolean(!p&&fromDelivery));setForm(p?{...p,price:p.price??'',quantity:String(p.quantity)}:{...emptyForm});setFile(null)}
@@ -295,12 +302,16 @@ function App(){
         <textarea className="bulk-delivery-input" rows="9" value={bulkDeliveryText} onChange={e=>setBulkDeliveryText(e.target.value)} placeholder={'Peach lemonade x10\nFrozen grape x10\nGrape berry x20\nBlack dragon ice x10'} aria-label="Lista smaków i ilości do przyjęcia"/>
         {bulkDeliveryText.trim()&&<div className="bulk-delivery-preview">
           <div className="bulk-preview-heading"><strong>Podgląd dostawy</strong><span>{bulkDeliveryPreview.items.length} pozycji · {bulkDeliveryPreview.items.reduce((sum,item)=>sum+item.quantity,0)} szt.</span></div>
-          {bulkDeliveryPreview.items.map((item,index)=><div className="bulk-preview-row" key={normalizeFlavorName(item.name)+index}><span>{item.name}</span><strong>×{item.quantity}</strong><span className={item.matches.length===1?'bulk-match-existing':item.matches.length>1?'bulk-match-error':'bulk-match-new'}>{item.matches.length===1?'Istniejący smak':item.matches.length>1?'Duplikat nazwy':'Nowy smak'}</span></div>)}
+          {bulkDeliveryPreview.items.map((item,index)=><div className="bulk-preview-row" key={normalizeFlavorName(item.name)+index}>
+            <span>{item.name}</span><strong>×{item.quantity}</strong>
+            <span className={item.matches.length>1&&!item.selectedMatch?'bulk-match-error':item.selectedMatch?'bulk-match-existing':'bulk-match-new'}>{item.selectedMatch?'Istniejący · '+item.selectedMatch.product_type:item.matches.length>1?'Wybierz kategorię':'Nowy smak · '+bulkDeliveryCategory}</span>
+            {item.matches.length>1&&<div className="bulk-match-category" role="group" aria-label={'Wybierz kategorię dla '+item.name}>{item.categories.map(type=><button type="button" key={type} className={item.selectedMatch?.product_type===type?'selected':''} onClick={()=>setBulkDeliveryChoices(prev=>({...prev,[normalizeFlavorName(item.name)]:type}))}>{type}</button>)}</div>}
+          </div>)}
           {bulkDeliveryPreview.invalid.length>0&&<p className="bulk-invalid">Nie rozpoznano {bulkDeliveryPreview.invalid.length} linii: {bulkDeliveryPreview.invalid.map(item=>item.line).join(', ')}. Popraw format „Nazwa x10”.</p>}
           {bulkDeliveryPreview.items.some(item=>item.matches.length===0)&&<div className="bulk-category"><span>Kategoria dla nowych smaków:</span><div className="category-picker" role="group" aria-label="Kategoria nowych smaków">{['BB','LQ','Twins'].map(type=><button type="button" key={type} className={'category-option'+(bulkDeliveryCategory===type?' selected':'')} aria-pressed={bulkDeliveryCategory===type} onClick={()=>setBulkDeliveryCategory(type)}><span className="category-option-mark">{bulkDeliveryCategory===type?<X size={14}/>:null}</span><span>{type}</span></button>)}</div></div>}
         </div>}
         <label>Notatka do dostawy (opcjonalnie)<input value={bulkDeliveryNote} maxLength={500} onChange={e=>setBulkDeliveryNote(e.target.value)} placeholder="Np. dostawa poniedziałkowa"/></label>
-        <button className="primary-btn" disabled={busy||!bulkDeliveryText.trim()||!bulkDeliveryPreview.items.length||bulkDeliveryPreview.invalid.length>0||bulkDeliveryPreview.items.some(item=>item.matches.length>1)} onClick={submitBulkDelivery}><Truck size={18}/> Przyjmij całą listę</button>
+        <button className="primary-btn" disabled={busy||!bulkDeliveryText.trim()||!bulkDeliveryPreview.items.length||bulkDeliveryPreview.invalid.length>0||bulkDeliveryPreview.items.some(item=>item.matches.length>1&&!item.selectedMatch)} onClick={submitBulkDelivery}><Truck size={18}/> Przyjmij całą listę</button>
       </section>
       <section className="delivery-panel"><div className="delivery-list">{products.map(p=><div className="delivery-row" key={p.id}><div className="inventory-thumbnail">{p.image_url?<img src={p.image_url} alt=""/>:<Package/>}</div><div><strong>{p.name}</strong><small>{p.product_type||'Bez oznaczenia'} · Aktualnie: {p.quantity} szt.</small></div><label>Nowa ilość<input type="number" min="0" step="1" value={deliveryAmounts[p.id]??''} placeholder="0" onChange={e=>setDeliveryAmounts(s=>({...s,[p.id]:e.target.value}))}/></label></div>)}</div>
       <label>Notatka do dostawy (opcjonalnie)<input value={deliveryNote} maxLength={500} onChange={e=>setDeliveryNote(e.target.value)} placeholder="Np. dostawa piątkowa"/></label>
