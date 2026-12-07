@@ -22,7 +22,7 @@ begin
   if v_actor is distinct from 'e6332f8a-c932-405c-8a05-367e1c38daf7'::uuid or not public.is_admin() then
     raise exception 'Tylko Dawid może przyjmować dostawy';
   end if;
-  if p_new_product_type is null or p_new_product_type not in ('LQ','BB','Twins') then
+  if p_new_product_type not in ('LQ','BB','Twins') then
     raise exception 'Wybierz kategorię nowych smaków: LQ, BB lub Twins';
   end if;
   if p_items is null or jsonb_typeof(p_items) <> 'array'
