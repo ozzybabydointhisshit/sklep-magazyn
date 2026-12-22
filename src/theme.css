@@ -1,0 +1,24 @@
+/* Nowy wygląd: nadpisuje style.css */
+:root{--ink:#14201b;--mute:#5d6b64;--line:#dde3e0;--bg:#f4f6f5;--accent:#1f6f4a;font-family:Manrope,sans-serif;color:var(--ink);background:var(--bg)}
+.header{background:var(--ink);border:0}
+.topbar{height:72px}
+.brand,.brand small,.nav button,.login-link,.header .icon-button,.admin-chip{color:#fff}
+.brand-mark,.admin-chip{background:rgba(255,255,255,.12)}
+.nav button.nav-active{color:#8fe0b5}
+@media(max-width:800px){.nav.open{background:var(--ink)}}
+.simple-pricing{background:#fff;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;box-shadow:none;color:var(--ink)}
+.simple-pricing h1{font-size:24px;color:var(--ink)}
+.simple-pricing-text{white-space:pre-line;color:var(--mute)}
+.simple-label,.section-kicker{display:none}
+.simple-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.simple-card{background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:none;overflow:hidden}
+.simple-photo{aspect-ratio:1;height:auto;background:#eaeeec}
+.simple-photo img{width:100%;height:100%;object-fit:cover}
+.search-box{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);min-width:0}
+.simple-products>.search-box{width:100%;margin-bottom:12px}
+.inventory-search{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.inventory-search input{flex:1 1 220px}
+.primary-btn{background:var(--accent);border-radius:8px}
+.outline-btn,.type-filter{border-radius:8px}
+.type-filter.active{background:var(--ink);border-color:var(--ink);color:#fff}
+:focus-visible{outline:3px solid #3aa876;outline-offset:2px}
